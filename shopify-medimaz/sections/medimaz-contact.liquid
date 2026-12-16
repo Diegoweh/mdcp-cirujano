@@ -1,0 +1,195 @@
+{{ 'medimaz.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign clean_whatsapp = section.settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', '' | replace: '(', '' | replace: ')', ''
+  assign whatsapp_url = ''
+  if clean_whatsapp != blank
+    assign whatsapp_text = section.settings.whatsapp_message | url_encode
+    assign whatsapp_url = 'https://wa.me/' | append: clean_whatsapp | append: '?text=' | append: whatsapp_text
+  endif
+%}
+
+<section id="medimaz-contacto" class="medimaz-section medimaz-contact">
+  <div class="medimaz-wrap medimaz-contact__grid">
+    <div>
+      {% if section.settings.kicker != blank %}
+        <p class="medimaz-kicker">{{ section.settings.kicker }}</p>
+      {% endif %}
+
+      <h2 class="medimaz-heading">{{ section.settings.heading }}</h2>
+
+      {% if section.settings.text != blank %}
+        <div class="medimaz-text">{{ section.settings.text }}</div>
+      {% endif %}
+
+      <div class="medimaz-contact-list">
+        {% if section.settings.phone != blank %}
+          <div class="medimaz-contact-item">
+            <span>Telefono</span>
+            <a href="tel:{{ section.settings.phone | replace: ' ', '' }}">{{ section.settings.phone }}</a>
+          </div>
+        {% endif %}
+
+        {% if section.settings.email != blank %}
+          <div class="medimaz-contact-item">
+            <span>Correo</span>
+            <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+          </div>
+        {% endif %}
+
+        {% if section.settings.address != blank %}
+          <div class="medimaz-contact-item">
+            <span>Ubicacion</span>
+            <p>{{ section.settings.address }}</p>
+          </div>
+        {% endif %}
+
+        {% if section.settings.hours != blank %}
+          <div class="medimaz-contact-item">
+            <span>Horario</span>
+            <p>{{ section.settings.hours }}</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="medimaz-button-row">
+        {% if whatsapp_url != blank %}
+          <a class="medimaz-button medimaz-button--primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+        {% endif %}
+        {% if section.settings.catalog_link != blank %}
+          <a class="medimaz-button medimaz-button--secondary" href="{{ section.settings.catalog_link }}">
+            Ver catalogo
+          </a>
+        {% endif %}
+      </div>
+
+      {% if section.settings.map_embed != blank %}
+        <div class="medimaz-map">
+          {{ section.settings.map_embed }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="medimaz-contact-form">
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <p class="medimaz-form-message">Gracias. Recibimos tu mensaje y te contactaremos pronto.</p>
+        {% endif %}
+
+        {% if form.errors %}
+          <div class="medimaz-form-errors">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="medimaz-form-grid">
+          <div class="medimaz-field">
+            <label for="MedimazContactName-{{ section.id }}">Nombre</label>
+            <input id="MedimazContactName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name" required>
+          </div>
+
+          <div class="medimaz-field">
+            <label for="MedimazContactEmail-{{ section.id }}">Correo</label>
+            <input id="MedimazContactEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required>
+          </div>
+
+          <div class="medimaz-field">
+            <label for="MedimazContactPhone-{{ section.id }}">Telefono</label>
+            <input id="MedimazContactPhone-{{ section.id }}" type="tel" name="contact[telefono]" autocomplete="tel">
+          </div>
+
+          <div class="medimaz-field">
+            <label for="MedimazContactSubject-{{ section.id }}">Asunto</label>
+            <input id="MedimazContactSubject-{{ section.id }}" type="text" name="contact[asunto]" value="Cotizacion Medimaz">
+          </div>
+
+          <div class="medimaz-field medimaz-field--full">
+            <label for="MedimazContactMessage-{{ section.id }}">Mensaje</label>
+            <textarea id="MedimazContactMessage-{{ section.id }}" name="contact[body]" required></textarea>
+          </div>
+        </div>
+
+        <div class="medimaz-form-actions">
+          <button class="medimaz-button medimaz-button--primary" type="submit">Enviar mensaje</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Medimaz contacto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto superior",
+      "default": "Contacto"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titulo",
+      "default": "Cotiza con Medimaz"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripcion",
+      "default": "<p>Escribenos para pedidos, disponibilidad, tallas o compras para clinicas y consultorios.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefono"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp con lada"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_message",
+      "label": "Mensaje de WhatsApp",
+      "default": "Hola Medimaz, quiero informacion sobre sus productos medicos."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Correo",
+      "default": "contacto@medimaz.com"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Ubicacion",
+      "default": "Mazatlan, Sinaloa, Mexico"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Horario",
+      "default": "Lunes a viernes, 9:00 a 18:00"
+    },
+    {
+      "type": "url",
+      "id": "catalog_link",
+      "label": "Enlace al catalogo"
+    },
+    {
+      "type": "html",
+      "id": "map_embed",
+      "label": "Iframe de Google Maps"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Medimaz contacto"
+    }
+  ]
+}
+{% endschema %}

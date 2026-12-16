@@ -1,0 +1,143 @@
+{{ 'medimaz.css' | asset_url | stylesheet_tag }}
+
+<section class="medimaz-section medimaz-categories">
+  <div class="medimaz-wrap">
+    <div class="medimaz-section-head">
+      <div class="medimaz-section-head__content">
+        {% if section.settings.kicker != blank %}
+          <p class="medimaz-kicker">{{ section.settings.kicker }}</p>
+        {% endif %}
+
+        <h2 class="medimaz-heading">{{ section.settings.heading }}</h2>
+
+        {% if section.settings.text != blank %}
+          <div class="medimaz-text">{{ section.settings.text }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="medimaz-category-grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_link = block.settings.link | default: routes.all_products_collection_url
+        %}
+
+        <a class="medimaz-category-card" href="{{ card_link }}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="medimaz-category-card__media">
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: '(min-width: 990px) 25vw, (min-width: 641px) 50vw, 100vw',
+                  widths: '320, 480, 640, 800, 900',
+                  alt: block.settings.title
+              }}
+            </div>
+          {% else %}
+            <div class="medimaz-category-card__fallback"></div>
+          {% endif %}
+
+          <div class="medimaz-category-card__body">
+            <h3 class="medimaz-category-card__title">{{ block.settings.title }}</h3>
+            {% if block.settings.text != blank %}
+              <p class="medimaz-category-card__text">{{ block.settings.text }}</p>
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Medimaz categorias",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto superior",
+      "default": "Catalogo medico"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titulo",
+      "default": "Compra por categoria"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripcion",
+      "default": "<p>Organiza tu tienda por las lineas mas buscadas y guia al cliente directo a la coleccion correcta.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Categoria",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titulo",
+          "default": "Batas medicas"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Descripcion",
+          "default": "Uniformes, batas y ropa clinica."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Enlace"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Medimaz categorias",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "title": "Batas medicas",
+            "text": "Uniformes, batas y ropa clinica."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Guantes",
+            "text": "Opciones para higiene y proteccion diaria."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Cubrebocas",
+            "text": "Proteccion para personal y pacientes."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Insumos",
+            "text": "Material para consultorios y clinicas."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

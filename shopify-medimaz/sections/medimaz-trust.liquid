@@ -1,0 +1,122 @@
+{{ 'medimaz.css' | asset_url | stylesheet_tag }}
+
+<section class="medimaz-section medimaz-trust">
+  <div class="medimaz-wrap">
+    <div class="medimaz-section-head">
+      <div class="medimaz-section-head__content">
+        {% if section.settings.kicker != blank %}
+          <p class="medimaz-kicker">{{ section.settings.kicker }}</p>
+        {% endif %}
+
+        <h2 class="medimaz-heading">{{ section.settings.heading }}</h2>
+
+        {% if section.settings.text != blank %}
+          <div class="medimaz-text">{{ section.settings.text }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="medimaz-trust-grid">
+      {% for block in section.blocks %}
+        <article class="medimaz-trust-card" {{ block.shopify_attributes }}>
+          <div class="medimaz-trust-card__icon" aria-hidden="true">{{ block.settings.icon }}</div>
+          <h3 class="medimaz-trust-card__title">{{ block.settings.title }}</h3>
+          {% if block.settings.text != blank %}
+            <p class="medimaz-trust-card__text">{{ block.settings.text }}</p>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Medimaz confianza",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto superior",
+      "default": "Servicio Medimaz"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titulo",
+      "default": "Compra clara, rapida y local"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripcion",
+      "default": "<p>Refuerza la confianza de tus clientes con mensajes de servicio, disponibilidad y atencion.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Beneficio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icono corto",
+          "default": "+"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titulo",
+          "default": "Atencion local"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Texto",
+          "default": "Acompananos por mensaje para resolver dudas sobre tallas, existencias o pedidos."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Medimaz confianza",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "+",
+            "title": "Atencion local",
+            "text": "Servicio para clientes de Mazatlan y todo Mexico."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "Mx",
+            "title": "Catalogo ordenado",
+            "text": "Batas, guantes, cubrebocas e insumos separados por categoria."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "$",
+            "title": "Compra segura",
+            "text": "El pago, carrito y checkout siguen usando la funcion nativa de Shopify."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "?",
+            "title": "Asesoria",
+            "text": "Contacto directo para compras por volumen o dudas del producto."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

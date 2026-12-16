@@ -1,0 +1,211 @@
+{{ 'medimaz.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign primary_url = section.settings.primary_link | default: routes.all_products_collection_url
+  assign secondary_url = section.settings.secondary_link | default: '#medimaz-contacto'
+  assign hero_image_alt = section.settings.heading
+  if section.settings.image_alt != blank
+    assign hero_image_alt = section.settings.image_alt
+  endif
+%}
+
+<section
+  class="medimaz-section medimaz-hero"
+  style="--medimaz-blue: {{ section.settings.blue }}; --medimaz-teal: {{ section.settings.teal }}; --medimaz-green: {{ section.settings.green }}; --medimaz-bg: {{ section.settings.background }};"
+>
+  <div class="medimaz-wrap medimaz-hero__grid">
+    <div class="medimaz-hero__copy">
+      {% if section.settings.kicker != blank %}
+        <p class="medimaz-kicker">{{ section.settings.kicker }}</p>
+      {% endif %}
+
+      <h1 class="medimaz-heading medimaz-hero__title">{{ section.settings.heading }}</h1>
+
+      {% if section.settings.text != blank %}
+        <div class="medimaz-text medimaz-hero__subtitle">{{ section.settings.text }}</div>
+      {% endif %}
+
+      <div class="medimaz-button-row">
+        {% if section.settings.primary_label != blank %}
+          <a class="medimaz-button medimaz-button--primary" href="{{ primary_url }}">{{ section.settings.primary_label }}</a>
+        {% endif %}
+        {% if section.settings.secondary_label != blank %}
+          <a class="medimaz-button medimaz-button--secondary" href="{{ secondary_url }}">{{ section.settings.secondary_label }}</a>
+        {% endif %}
+      </div>
+
+      <div class="medimaz-hero__stats" aria-label="Datos de servicio">
+        <div class="medimaz-stat">
+          <strong>{{ section.settings.stat_1_number }}</strong>
+          <span>{{ section.settings.stat_1_label }}</span>
+        </div>
+        <div class="medimaz-stat">
+          <strong>{{ section.settings.stat_2_number }}</strong>
+          <span>{{ section.settings.stat_2_label }}</span>
+        </div>
+        <div class="medimaz-stat">
+          <strong>{{ section.settings.stat_3_number }}</strong>
+          <span>{{ section.settings.stat_3_label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="medimaz-hero__media">
+      <div class="medimaz-hero__image-frame">
+        {% if section.settings.image != blank %}
+          {{
+            section.settings.image
+            | image_url: width: 1300
+            | image_tag:
+              loading: 'eager',
+              sizes: '(min-width: 990px) 48vw, 100vw',
+              widths: '520, 720, 920, 1100, 1300',
+              alt: hero_image_alt
+          }}
+        {% else %}
+          <div class="medimaz-hero__placeholder">
+            <div class="medimaz-hero__kit">
+              <p class="medimaz-hero__kit-title">Insumos para tu equipo medico</p>
+              <div class="medimaz-kit-row">
+                <span class="medimaz-kit-icon">+</span>
+                <span>Batas y uniformes clinicos</span>
+              </div>
+              <div class="medimaz-kit-row">
+                <span class="medimaz-kit-icon">+</span>
+                <span>Guantes y proteccion</span>
+              </div>
+              <div class="medimaz-kit-row">
+                <span class="medimaz-kit-icon">+</span>
+                <span>Pedidos para Mazatlan</span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Medimaz hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Texto superior",
+      "default": "Mazatlan, Sinaloa"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titulo",
+      "default": "Medimaz"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Descripcion",
+      "default": "<p>Productos medicos, uniformes clinicos e insumos de proteccion para consultorios, clinicas y profesionales de la salud.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen principal"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Texto alternativo de imagen",
+      "default": "Productos medicos Medimaz"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Boton principal",
+      "default": "Comprar productos"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Enlace boton principal"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Boton secundario",
+      "default": "Contactar"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Enlace boton secundario"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Dato 1 numero",
+      "default": "24/7"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Dato 1 texto",
+      "default": "Catalogo disponible en linea"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Dato 2 numero",
+      "default": "Mx"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Dato 2 texto",
+      "default": "Atencion local en Mazatlan"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Dato 3 numero",
+      "default": "+"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Dato 3 texto",
+      "default": "Batas, guantes e insumos"
+    },
+    {
+      "type": "color",
+      "id": "blue",
+      "label": "Azul medico",
+      "default": "#0e6f93"
+    },
+    {
+      "type": "color",
+      "id": "teal",
+      "label": "Verde agua",
+      "default": "#14a39a"
+    },
+    {
+      "type": "color",
+      "id": "green",
+      "label": "Verde",
+      "default": "#27b36a"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Fondo",
+      "default": "#f4fbfb"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Medimaz hero"
+    }
+  ]
+}
+{% endschema %}

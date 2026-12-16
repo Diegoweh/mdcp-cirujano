@@ -92,6 +92,17 @@ export function Footer() {
           </Reveal>
         </StaggerItem>
       </StaggerGroup>
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-5 text-sm text-white/70 lg:px-10">
+          <p>© {new Date().getFullYear()} Dr. Mauricio de la Concha</p>
+          <a
+            href="https://proyecta.com.mx/"
+            className="underline underline-offset-4 transition-colors hover:text-white focus-visible:text-white"
+          >
+            Sitio por Proyecta
+          </a>
+        </div>
+      </div>
     </footer>
   )
 }

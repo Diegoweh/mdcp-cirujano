@@ -1,0 +1,72 @@
+{% liquid
+  assign card_product = product
+  assign card_collection = collection
+  assign show_vendor = show_vendor | default: false
+%}
+
+{% if card_product != blank %}
+  {% liquid
+    assign product_url = card_product.url
+    assign card_image_alt = card_product.title
+    if card_collection != blank
+      assign product_url = card_product.url | within: card_collection
+    endif
+    if card_product.featured_media.alt != blank
+      assign card_image_alt = card_product.featured_media.alt
+    endif
+  %}
+
+  <a class="medimaz-product-card" href="{{ product_url }}" aria-label="{{ card_product.title | escape }}">
+    <div class="medimaz-product-card__media">
+      {% unless card_product.available %}
+        <span class="medimaz-product-card__badge">Agotado</span>
+      {% elsif card_product.compare_at_price > card_product.price %}
+        <span class="medimaz-product-card__badge">Oferta</span>
+      {% endunless %}
+
+      {% if card_product.featured_media %}
+        {{
+          card_product.featured_media
+          | image_url: width: 900
+          | image_tag:
+            loading: 'lazy',
+            sizes: '(min-width: 990px) 25vw, (min-width: 641px) 50vw, 100vw',
+            widths: '320, 480, 640, 800, 900',
+            alt: card_image_alt
+        }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+
+    <div class="medimaz-product-card__body">
+      {% if show_vendor and card_product.vendor != blank %}
+        <p class="medimaz-product-card__vendor">{{ card_product.vendor }}</p>
+      {% endif %}
+
+      <h3 class="medimaz-product-card__title">{{ card_product.title }}</h3>
+
+      <div class="medimaz-product-card__price">
+        <span>{{ card_product.price | money }}</span>
+        {% if card_product.compare_at_price > card_product.price %}
+          <span class="medimaz-product-card__compare">{{ card_product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      <span class="medimaz-product-card__cta">Ver producto</span>
+    </div>
+  </a>
+{% else %}
+  <div class="medimaz-product-card" aria-hidden="true">
+    <div class="medimaz-product-card__media">
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+    <div class="medimaz-product-card__body">
+      <h3 class="medimaz-product-card__title">Producto Medimaz</h3>
+      <div class="medimaz-product-card__price">
+        <span>$0.00</span>
+      </div>
+      <span class="medimaz-product-card__cta">Ver producto</span>
+    </div>
+  </div>
+{% endif %}
